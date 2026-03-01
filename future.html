@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Future You Simulator</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #c9d6ff, #e2e2e2);
+      text-align: center;
+      padding: 50px;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      width: 300px;
+      margin: auto;
+    }
+
+    input {
+      margin: 10px;
+      padding: 5px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #6c8cff;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Future You Simulator</h1>
+
+<div class="box">
+  <p>Study Hours per Week:</p>
+  <input type="number" id="study">
+
+  <p>Savings per Month ($):</p>
+  <input type="number" id="money">
+
+  <p>Screen Time per Day (hours):</p>
+  <input type="number" id="screen">
+
+  <br><br>
+  <button onclick="simulate()">Simulate My Future</button>
+
+  <p id="result"></p>
+</div>
+
+<script>
+function simulate() {
+  let study = document.getElementById("study").value;
+  let money = document.getElementById("money").value;
+  let screen = document.getElementById("screen").value;
+
+  let projectedGPA = 2.5 + (study * 0.05);
+  if (projectedGPA > 4) {
+    projectedGPA = 4;
+  }
+
+  let savingsAt18 = money * 48;
+
+  let focusScore = 100 - (screen * 10);
+  if (focusScore < 0) {
+    focusScore = 0;
+  }
+
+  document.getElementById("result").innerHTML =
+    "Projected GPA: " + projectedGPA.toFixed(2) + "<br>" +
+    "Savings by 18: $" + savingsAt18 + "<br>" +
+    "Focus Score: " + focusScore + "/100";
+}
+</script>
+
+</body>
+</html>
